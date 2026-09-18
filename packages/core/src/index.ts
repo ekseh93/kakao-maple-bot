@@ -41,6 +41,7 @@ export type CommandName =
   | 'bossRewards'
   | 'bossLevelBoost'
   | 'bossForceBoost'
+  | 'aether'
   | 'mekaBerry'
   | 'netflix'
   | 'anime'
@@ -110,6 +111,7 @@ const helpRows = {
     ['!보스보상', '스우~벨로나 보상표'],
     ['!보스렙뻥', '보스 레벨 보정표'],
     ['!보스포뻥', '어센틱 보스 포스표'],
+    ['!에테르', '소울 에테르 단계별 재료 보스'],
     ['!공지', '공식 공지'],
     ['!이벤트', '진행 이벤트'],
     ['!썬데이 / !선데이', '썬데이 메이플'],
@@ -209,6 +211,7 @@ const aliases: Record<string, CommandName> = {
   보스보상: 'bossRewards',
   보스렙뻥: 'bossLevelBoost',
   보스포뻥: 'bossForceBoost',
+  에테르: 'aether',
   메카베리: 'mekaBerry',
   사우나: 'sauna',
   악몽: 'nightmare',
@@ -1771,6 +1774,19 @@ export function formatBossRingBoxDraw(
   return [
     `[${label}의 보스 반지 상자 ${count}회 뽑기]`,
     ...draws.map((value, i) => `${i + 1}. ${value}`),
+  ].join('\n');
+}
+
+export function formatAether(args: string[] = []): string {
+  if (args.length > 0) throw new Error('INVALID_USAGE');
+  return [
+    '[소울 에테르]',
+    '1단계: 대적자, 카링',
+    '2단계: 벨로나, 찬란한 흉성',
+    '3단계: 림보, 발드릭스',
+    '4단계: 유피테르',
+    '',
+    '출처: https://matsu1207.tistory.com/1339',
   ].join('\n');
 }
 

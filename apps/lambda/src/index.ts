@@ -31,6 +31,7 @@ import {
   formatBossRewardSummaries,
   formatBossLevelBoost,
   formatBossForceBoost,
+  formatAether,
   formatMekaBerry,
   formatSauna,
   formatEpicDungeon,
@@ -263,6 +264,7 @@ const commandUsageMap: Record<string, string> = {
   bossRewards: '[보스보상 사용법]\n!보스보상',
   bossLevelBoost: '[보스렙뻥 사용법]\n!보스렙뻥',
   bossForceBoost: '[보스포뻥 사용법]\n!보스포뻥',
+  aether: '[에테르 사용법]\n!에테르',
   pcQuote: formatPcQuoteHelp(),
   pcDeals: formatPcDealsHelp(),
   weather: '[날씨 사용법]\n!날씨 <지역>\n예: !날씨 도쿄',
@@ -641,6 +643,9 @@ export async function handleMessage(
         return { reply: formatBossLevelBoost(parsed.args), requestId, cache: 'bypass' };
       case 'bossForceBoost':
         return { reply: formatBossForceBoost(parsed.args), requestId, cache: 'bypass' };
+      case 'aether':
+        if (parsed.args.length > 0) throw new Error('INVALID_USAGE');
+        return { reply: formatAether(), requestId, cache: 'bypass' };
       case 'mekaBerry':
         return { reply: formatMekaBerry(parsed.args), requestId, cache: 'bypass' };
       case 'sauna':

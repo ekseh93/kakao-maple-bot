@@ -20,6 +20,7 @@ import {
   formatBossRewardSummaries,
   formatBossLevelBoost,
   formatBossForceBoost,
+  formatAether,
   formatMekaBerry,
   formatSauna,
   formatEpicDungeon,
@@ -479,6 +480,15 @@ describe('core commands (FR-001..008, T-001, T-009..013, T-019)', () => {
     expect(output).not.toContain('기준: Nexon 공식 확률 페이지');
     expect(output).not.toContain('실제 아이템을 지급하지 않는');
     expect(output).not.toContain('https://example.com/boutique');
+  });
+  it('parses and formats Soul Aether stages', () => {
+    expect(parseCommand('!에테르')).toEqual({ name: 'aether', args: [] });
+    const output = formatAether();
+    expect(output).toContain('1단계: 대적자, 카링');
+    expect(output).toContain('2단계: 벨로나, 찬란한 흉성');
+    expect(output).toContain('3단계: 림보, 발드릭스');
+    expect(output).toContain('4단계: 유피테르');
+    expect(() => formatAether(['추가'] as never)).toThrow();
   });
   it('adds the Boutique Gift taunt at a 20 percent chance', () => {
     const items = [{ name: '일반', probability: 100 }];

@@ -2,6 +2,13 @@
 
 이 문서는 Kakao Maple Bot 저장소에 반영한 주요 변경을 구현 문서와 별도로 추적합니다.
 
+## 2026-09-18 `!에테르` 명령 추가
+
+- 소울 에테르 1~4단계별 드롭 보스를 정적 표로 추가했습니다.
+- `!도움말`과 `!에테르 도움말` 사용법을 함께 반영했습니다.
+- 기준: <https://matsu1207.tistory.com/1339>
+- 커밋 이유: `feat: add soul aether command`
+
 ## 2026-09-09 Android 전용 봇 앱 골격 추가
 
 - MessengerBot R 스크립트 대신 사용할 수 있는 `apps/android-bot` 고정형 Android 릴레이 앱 골격을 추가했습니다.
