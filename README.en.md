@@ -23,6 +23,12 @@ To answer “How much does each player get after fees?”, one message specifies
 - **Implementation.** I used ChatGPT and OpenAI Codex. Generative AI wrote most of the code.
 - **Verification.** I traced the path from input to reply. When the result differed from what I expected, I supplied examples and failure details, requested changes and retested.
 
+## What I learned
+
+When a command failed, the bot sometimes replied with just “Check the usage.” I knew which value to fix because I had worked on the command. A first-time user had to guess. I added the accepted range and an example to the reply. Next time, I would watch someone try again using only that message.
+
+Read the retrospective in [Japanese](docs/25-retrospective.ja.md) or [Korean](docs/25-retrospective.ko.md). It covers the first feature I would build, AI-assisted testing, branch scope and phone verification.
+
 ## Handling partial failures
 
 A slow air-quality lookup could hold up a weather reply even when temperature and humidity were available. I set a 1.2-second limit on the optional lookup so the bot could still return the main forecast. Tests simulated slow and malformed responses.
