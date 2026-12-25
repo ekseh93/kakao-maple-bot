@@ -1,6 +1,6 @@
 # Kakao Maple Bot
 
-[한국어](README.md) · [English](README.en.md)
+[한국어](README.ko.md) · [English](README.en.md)
 
 > **このボットの運用は終了しました。** 開発時の画面やコード、[開発の振り返り](docs/25-retrospective.ja.md)を公開しています。
 
