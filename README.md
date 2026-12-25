@@ -2,25 +2,37 @@
 
 [日本語・採用担当者向け](README.ja.md) · [English](README.en.md)
 
-[![checks](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml)
+> **봇 서비스는 종료했습니다.** 개발 당시의 사용 예시, 소스 코드와 검증 기록을 개인 포트폴리오로 남겼습니다.
 
-> 제한된 그룹 채팅의 정보 조회·계산을 자동화하고, 사용자 피드백으로 개선해 온 AWS 서버리스 챗봇입니다.
+친구들과 게임을 할 때 캐릭터 정보를 찾거나 보상을 나누려면 채팅방과 여러 사이트를 오가야 했습니다. 카카오톡 단체 채팅방에 짧은 명령을 보내면 같은 곳에서 검색 결과와 계산값을 확인할 수 있도록 만들었습니다.
+
+## 사용 예시
+
+“수수료를 빼고 한 명당 얼마씩 받지?”라는 질문에 금액, 인원, 수수료율을 한 번에 입력합니다.
+
+| 입력 예시 | `!계산기 25.3억 2명 5퍼` |
+| --- | --- |
+| 의미 | 게임머니 25억 3,000만 메소에서 수수료 5%를 빼고 두 명이 나눕니다. |
+| 계산 결과 | 수수료 126,500,000메소, **1인당 1,201,750,000메소** |
+
+[계산 테스트](tests/core.test.ts#L268-L270) · [개인정보를 가린 사용 예시](docs/assets/kakao-bot-evidence-redacted.png)
+
+## 직접 맡은 일과 AI 활용
+
+- **요구사항**　이용자 의견을 듣고 채팅방에 무엇을 입력하면 어떤 답을 받는 게 편한지 정리했습니다.
+- **구현**　ChatGPT와 OpenAI Codex를 활용했습니다. 코드 대부분은 생성형 AI가 작성했습니다.
+- **검증과 개선**　입력이 답장으로 이어지는 흐름을 확인했습니다. 예상과 다르게 동작하면 입력 사례와 문제를 AI에 설명해 수정을 요청하고 다시 테스트했습니다.
+
+## 개선 사례
+
+기온과 습도를 받아도 별도 대기질 API에서 응답이 늦어지면 날씨 전체를 전달하기 어려웠습니다. 대기질 조회는 1.2초까지만 기다리고, 실패해도 확보한 기온과 습도를 답장에 담도록 개선했습니다. 응답 지연과 잘못된 데이터 형식은 고정된 테스트 데이터로 확인했습니다.
+
+[일본어 기술 사례 3건](docs/22-engineering-case-studies.ja.md) · [테스트 코드](tests/providers.test.ts) · [검증 기록](docs/23-portfolio-verification.md)
+
+<details>
+<summary>기술 구성과 구현 근거, 로컬 검증 방법 펼치기</summary>
 
 `TypeScript` · `AWS Lambda` · `API Gateway` · `DynamoDB` · `Terraform` · `Vitest` · `GitHub Actions`
-
-## 30초 소개
-
-Android 공기계는 메시지를 HTTPS로 전달하고 응답을 나누어 보내는 릴레이입니다. 명령 해석, 입력 검증, 외부 API 호출, 계산과 오류 처리는 백엔드에서 수행합니다. 사용자 확인으로 실제 그룹 채팅 사용 이력이 있으며, 단말 재부팅·네트워크 복구를 포함한 장시간 검증은 별도 미완료 항목으로 관리합니다.
-
-개인 비상업 프로젝트이며 개발에 AI 지원 도구를 사용했습니다. 요구사항과 운영 피드백, 생성된 코드, 자동 테스트와 배포 관측 기록을 구분합니다. 이 저장소는 AI 도움 없이 전체 코드를 직접 구현했다거나 팀 개발 경력이 있음을 주장하는 자료가 아닙니다.
-
-현재 자동 검증은 TypeScript 회귀 테스트 196건과 MessengerBot R 릴레이 계약 테스트 3건으로 나뉩니다. 실제 카카오톡·Android 공기계 E2E는 별도 미완료 범위입니다.
-
-처음 보시는 분은 [일본어 기술 사례 3개](docs/22-engineering-case-studies.ja.md), [실제 CodeRabbit 리뷰와 수정 PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9), [검증 범위](docs/23-portfolio-verification.md) 순서로 읽으면 됩니다.
-
-[익명 통계 가상 샘플 시각화](docs/assets/command-usage-sample.svg)
-
-위 차트는 실제 운영 데이터가 아닌 고정 샘플입니다. 집계 필드와 개인정보 보호 범위는 [통계 문서](docs/portfolio/command-usage.md)에서 확인할 수 있습니다.
 
 ## 아키텍처와 경계
 
@@ -58,7 +70,7 @@ flowchart TD
 
 `Issue → 짧은 작업 브랜치 → PR → CI / CodeRabbit → 지적 검토·수정 → main`
 
-CI는 품질, 보안, 테스트·빌드를 독립 실행하고 모두 성공해야 `verify`가 통과합니다. CodeRabbit의 일본어 리뷰는 보조 수단이며 지적을 검증한 이유와 수정 결과를 PR에 남깁니다. 혼자 운영하는 프로젝트의 변경 관리이며 팀 협업 실적으로 표현하지 않습니다.
+CI는 품질, 보안, 테스트·빌드를 독립 실행합니다. 세 검사가 모두 성공해야 최종 검사인 `verify`가 통과합니다. CodeRabbit의 리뷰를 검토하고 수정 결과를 PR에 남겼습니다.
 
 - [Issue #8 → PR #9: 실제 리뷰·수정 사례](https://github.com/ekseh93/kakao-maple-bot/pull/9)
 - [Issue #10: 후속 변경 통합과 검증 개선](https://github.com/ekseh93/kakao-maple-bot/issues/10)
@@ -120,3 +132,9 @@ pnpm lambda:dry-run
 - 외부 HTML 공급자는 구조 변경·접근 제한으로 실패할 수 있습니다. Maple.GG·Maplescouter는 링크 전용입니다.
 - 주식은 조회 전용입니다. 거래·수익 보장 기능은 없습니다.
 - 별도 라이선스는 부여하지 않았습니다. 개인 비상업 포트폴리오 공개가 재배포·상업 이용 허락을 의미하지 않습니다.
+
+[익명 통계 가상 샘플 시각화](docs/assets/command-usage-sample.svg) · [ 집계 방법과 가상 데이터 설명 ](docs/portfolio/command-usage.md)
+
+[![checks](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml)
+
+</details>

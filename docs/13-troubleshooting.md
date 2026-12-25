@@ -400,7 +400,7 @@ HTTP 200이지만 응답 내용이 없습니다.
 
 - Terraform을 통한 도쿄 리전 Lambda/API Gateway 구성 변경 및 no-op plan 결과를 확인했습니다.
 - 인증된 API smoke test에서 `/health` HTTP 200과 `!도움말` reply 필드를 확인했습니다.
-- 사용자는 공기계 MessengerBot R과 카카오톡에서 봇을 사용 중이라고 보고했습니다. 이 문서는 사용자 보고를 Codex의 직접 기기 관측과 구분합니다.
+- 당시 사용자가 공기계의 MessengerBot R과 카카오톡에서 봇을 사용했다고 보고했습니다. 이는 과거 사용 기록이며 서비스는 종료했습니다.
 
 ## 공개 전 보안 점검 결과
 
