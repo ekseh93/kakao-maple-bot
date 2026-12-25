@@ -1,6 +1,6 @@
 # 카카오톡 봇을 만들고 사용하며 배운 점
 
-[프로젝트 소개](../README.md) · [日本語](25-retrospective.ja.md)
+[프로젝트 소개](../README.ko.md) · [日本語](25-retrospective.ja.md)
 
 돌아보면 짧은 오류 메시지 하나에 이 프로젝트에서 배운 점이 잘 드러납니다.
 

@@ -1,6 +1,6 @@
 # Kakao Maple Bot
 
-[日本語](README.ja.md) · [한국어](README.md)
+[日本語](README.md) · [한국어](README.ko.md)
 
 > **Bot service has ended.** This personal portfolio preserves the source code, usage examples and verification records.
 
