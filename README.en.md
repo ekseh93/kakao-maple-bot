@@ -2,25 +2,37 @@
 
 [日本語](README.ja.md) · [한국어](README.md)
 
-[![checks](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml)
+> **Bot service has ended.** This personal portfolio preserves the source code, usage examples and verification records.
 
-> A personal AWS serverless chatbot that automates group-chat lookups and calculations, with improvements driven by user feedback.
+When my friends and I played MapleStory, we often left our KakaoTalk group chat to look up character details or split rewards. I built a bot that brought the results back to the same conversation.
+
+## Example
+
+To answer “How much does each player get after fees?”, one message specifies the amount, player count and fee rate.
+
+| Sample input | `!계산기 25.3억 2명 5퍼` |
+| --- | --- |
+| Request | Split 2,530,000,000 mesos between two players after a 5% fee. |
+| Result | Fee of 126,500,000 mesos. **Each player gets 1,201,750,000 mesos.** |
+
+[Calculation test](tests/core.test.ts#L268-L270) · [Edited chat illustration](docs/assets/kakao-bot-evidence-en.png)
+
+## My role and AI assistance
+
+- **Requirements.** I used feedback from the group to decide which inputs and replies would be useful in chat.
+- **Implementation.** I used ChatGPT and OpenAI Codex. Generative AI wrote most of the code.
+- **Verification.** I traced the path from input to reply. When the result differed from what I expected, I supplied examples and failure details, requested changes and retested.
+
+## Handling partial failures
+
+A slow air-quality lookup could hold up a weather reply even when temperature and humidity were available. I set a 1.2-second limit on the optional lookup so the bot could still return the main forecast. Tests simulated slow and malformed responses.
+
+[Three engineering cases in Japanese](docs/22-engineering-case-studies.ja.md) · [Provider tests](tests/providers.test.ts) · [Verification records](docs/23-portfolio-verification.md)
+
+<details>
+<summary>Architecture, implementation notes and local checks</summary>
 
 `TypeScript` · `AWS Lambda` · `API Gateway` · `DynamoDB` · `Terraform` · `Vitest` · `GitHub Actions`
-
-## Start here
-
-An Android phone relays commands over HTTPS and splits long responses. The backend validates requests, routes commands, calls external APIs, and calculates results. Group-chat use is user-confirmed; independent reboot, network-recovery, and 24-hour device tests remain open.
-
-Development uses AI assistance. Requirements and operating decisions, generated code, review findings, and executed checks are distinct evidence. This repository does not claim unaided implementation of all code or professional team-development experience.
-
-Current automated verification is split into 196 TypeScript regression tests and 3 MessengerBot R relay contract tests. Real KakaoTalk and Android-device end-to-end verification remains a separate open scope.
-
-Read the [three engineering case studies (Japanese)](docs/22-engineering-case-studies.ja.md), [actual review and fixes in PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9), and [verification scope](docs/23-portfolio-verification.md).
-
-[View the synthetic anonymous-usage chart](docs/assets/command-usage-sample.svg)
-
-This chart is a fixed portfolio sample, not production telemetry. See the [usage-statistics note](docs/portfolio/command-usage.md) for the aggregation fields and privacy boundary.
 
 ## Architecture
 
@@ -60,7 +72,7 @@ flowchart TD
 
 Quality, security, and test/build checks run independently. The final `verify` gate succeeds only when every suite succeeds. Japanese CodeRabbit reviews are advisory; accepted and rejected findings need reasons.
 
-[PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9) demonstrates real review responses and regression fixes. Subsequent work accumulated on a branch with failing CI; [Issue #10](https://github.com/ekseh93/kakao-maple-bot/issues/10) reconciles that work and improves the process. Earlier changes are not retroactively presented as having followed this workflow.
+[PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9) records review feedback and regression fixes. [PR #11](https://github.com/ekseh93/kakao-maple-bot/pull/11) integrated subsequent changes.
 
 [Workflow](docs/21-development-workflow.md) · [Troubleshooting](docs/13-troubleshooting.md) · [Change log](docs/14-change-log.md)
 
@@ -112,3 +124,9 @@ pnpm lambda:dry-run
 - Public-HTML providers can fail after structure or access-policy changes. Maple.GG and Maplescouter are link-only.
 - Stock features are read-only; no trades or return guarantees.
 - No license has been granted. Publication does not grant redistribution or commercial-use rights.
+
+[View the synthetic anonymous-usage chart](docs/assets/command-usage-sample.svg) · [ How the synthetic data was generated ](docs/portfolio/command-usage.md)
+
+[![checks](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml)
+
+</details>

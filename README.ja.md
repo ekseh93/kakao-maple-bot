@@ -2,25 +2,37 @@
 
 [한국어](README.md) · [English](README.en.md)
 
-[![checks](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml)
+> **サービスは終了しました。** このページでは、開発当時の使い方や、利用者の声をもとに改善した点を紹介します。
 
-> 利用者のフィードバックをもとに、グループチャットでの情報検索・計算を改善してきたAWSサーバーレスの個人プロジェクトです。
+友人とゲームをしているとき、キャラクターの情報を調べたり、報酬を分けたりするたびに、チャットと複数のサイトを行き来していました。そこで、いつも使うカカオトークのグループ内で、検索と計算ができるボットを作りました。
+
+## 使い方の例
+
+「手数料を引いたら、1人いくら？」というときは、金額・人数・手数料率を一度に送ります。
+
+| チャットへの入力例 | `!계산기 25.3억 2명 5퍼` |
+| --- | --- |
+| 意味 | ゲーム内通貨25億3,000万メルを、手数料5%を引いて2人で分ける |
+| 計算結果 | 手数料は126,500,000メル。**1人あたり1,201,750,000メル** |
+
+[テストで使った例](tests/core.test.ts#L268-L270)です。[日本語の画面イメージ](docs/assets/kakao-bot-evidence-ja.png)では、ほかの機能も確認できます。
+
+## 私が担当したこととAIの使い方
+
+- **要件整理**　利用者の声を聞き、チャットに何を入力し、どんな答えが返ると便利かを整理しました。
+- **実装**　ChatGPTとOpenAI Codexを使いました。コードの大部分は生成AIが作成しました。
+- **確認と改善**　入力から返信までの処理を追い、期待した結果と違うときは、入力例と問題点をAIに伝えて修正を依頼し、再度テストしました。
+
+## 改善例　天気の一部が取得できないとき
+
+気温と湿度が取得できても、別のAPIから大気質の情報が届かず、天気を返せないことがありました。そこで、大気質の取得を待つ時間を1.2秒に制限し、取得できた気温と湿度だけでも返せるようにしました。応答が遅い場合やデータ形式が正しくない場合は、テスト用データで確認しました。
+
+[技術事例3件](docs/22-engineering-case-studies.ja.md) · [テストコード](tests/providers.test.ts) · [検証記録](docs/23-portfolio-verification.md)
+
+<details>
+<summary>技術構成・実装の根拠・ローカルでの検証手順</summary>
 
 `TypeScript` · `AWS Lambda` · `API Gateway` · `DynamoDB` · `Terraform` · `Vitest` · `GitHub Actions`
-
-## 採用担当の方へ
-
-KakaoTalkは韓国で使われるメッセンジャーです。本プロジェクトでは、Android端末が受信したコマンドをHTTPSでバックエンドへ送り、検索・計算結果を同じチャットに返します。ゲーム固有の知識がなくても、認証、外部APIの障害対応、テスト、変更管理の設計を確認できます。
-
-開発にはAI支援ツールを使用しています。要件と運用上の判断、AIが生成したコード、レビュー内容、実行した検証を区別して記録します。全コードをAIなしで独力実装した実績や、チーム開発の職歴を示すものではありません。
-
-現在の自動検証は、TypeScriptの回帰テスト196件とMessengerBot R relay契約テスト3件に分かれています。実際のKakaoTalkとAndroid端末を使うE2E検証は、別の未完了範囲として管理しています。
-
-まずは[技術事例3件](docs/22-engineering-case-studies.ja.md)、[実際のレビュー・修正PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9)、[検証範囲](docs/23-portfolio-verification.md)をご覧ください。
-
-[匿名統計の合成サンプルを表示](docs/assets/command-usage-sample.svg)
-
-この図は実運用データではなく、固定したポートフォリオ用サンプルです。集計項目と個人情報の扱いは[統計資料](docs/portfolio/command-usage.md)をご覧ください。
 
 ## 構成
 
@@ -61,7 +73,7 @@ Android端末を中継処理に限定し、業務ロジックをHTTP APIの先�
 
 品質、セキュリティ、テスト・ビルドの検査を並列で実行し、すべて成功した場合だけ最終チェックの `verify` を通します。CodeRabbitの日本語レビューは補助として使い、指摘の採用・修正・不採用の理由を記録します。
 
-[PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9)では、秘密情報検査の不備やCI説明の不一致を修正し、回帰テストを追加しました。その後の変更でCI失敗とブランチへの変更蓄積が発生したため、[Issue #10](https://github.com/ekseh93/kakao-maple-bot/issues/10)で統合と運用改善を進めています。過去の作業がすべてこの手順で行われたとは説明しません。
+[PR #9](https://github.com/ekseh93/kakao-maple-bot/pull/9) で検査の不備を修正し、[PR #11](https://github.com/ekseh93/kakao-maple-bot/pull/11) で後続の変更を統合しました。
 
 [運用ルール](docs/21-development-workflow.md) · [障害記録](docs/13-troubleshooting.md) · [変更履歴](docs/14-change-log.md)
 
@@ -117,3 +129,9 @@ pnpm lambda:dry-run
 - 公開HTMLを扱う機能は構造変更・アクセス制限で失敗します。Maple.GGとMaplescouterはリンク表示のみです。
 - 株価は参照専用で、売買や利益保証は行いません。
 - ライセンスは付与していません。公開は再配布・商用利用の許諾を意味しません。
+
+[匿名統計の合成サンプルを表示](docs/assets/command-usage-sample.svg) · [ 集計方法（サンプルは架空のデータです） ](docs/portfolio/command-usage.md)
+
+[![checks](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ekseh93/kakao-maple-bot/actions/workflows/checks.yml)
+
+</details>

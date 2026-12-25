@@ -1,5 +1,11 @@
 # Portfolio verification / 検証範囲
 
+**Service ended / サービス終了**
+
+The records below describe earlier reviews and tests. The bot is no longer available in chat. AWS resource status has not been rechecked.
+
+以下は開発当時の記録です。端末の再起動、通信復旧、24時間の連続稼働は未検証です。
+
 Review date: 2026-09-08. Tracking: [Issue #10](https://github.com/ekseh93/kakao-maple-bot/issues/10).
 
 ## Source and evidence
@@ -42,11 +48,11 @@ The test count is a dated local observation, not a permanent badge or a producti
 
 画像は編集された説明資料、匿名統計のsample JSONは仮想データです。画像やsampleの数値を稼働実績として引用しません。キャッシュは実行環境内のメモリであり、分散キャッシュの実績を示すものではありません。
 
-## Follow-up priorities
+## Items left open at service end
 
 1. Finish device recovery and bounded-duration reliability checks in Issue #7.
 2. Measure latency/error ratios with anonymized logs before reporting performance improvements.
 3. Add a credential-free Japanese fixture demo if recruiter access remains a practical obstacle.
 4. Reconcile deployment tooling and record approved releases with source revision and smoke-test results.
 
-These are pending tasks, not completed portfolio claims.
+These were proposed follow-ups. No further deployment or device test is scheduled here.

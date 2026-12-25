@@ -52,7 +52,7 @@ AWS Lambda TypeScript 번들은 `pnpm lambda:dry-run`으로 로컬 빌드하고,
 
 - 도쿄 리전 API Gateway `/health`: HTTP 200 및 `{"status":"ok"}` 응답을 확인했습니다.
 - 인증된 `/v1/messages` smoke test에서 `!도움말`에 대한 HTTP 200과 reply 필드를 확인했습니다.
-- 사용자는 공기계 MessengerBot R과 카카오톡에서 정상 사용 중이라고 보고했습니다. 이는 사용자 제공 운영 확인이며 Codex가 공기계 화면을 직접 관측한 결과가 아닙니다.
+- 당시 사용자 보고에 따르면 공기계에서 정상적으로 답장을 받았습니다. 직접 관측한 기기 테스트 결과는 아닙니다. 이후 봇 서비스는 종료했습니다.
 
 ## 아직 관측하지 않은 범위
 
